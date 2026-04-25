@@ -1,0 +1,87 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  font-family: 'Cairo', sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #f8faf8;
+  color: #1c3a1e;
+  direction: rtl;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #f0fdf4;
+}
+::-webkit-scrollbar-thumb {
+  background: #86efac;
+  border-radius: 100px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #22c55e;
+}
+
+/* Number inputs */
+input[type='tel'],
+input[type='number'] {
+  direction: ltr;
+  text-align: center;
+}
+
+/* Glass card effect */
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(187, 247, 208, 0.6);
+}
+
+/* Calendar day transition */
+.calendar-day {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.calendar-day:hover {
+  transform: scale(1.05);
+}
+.calendar-day:active {
+  transform: scale(0.97);
+}
+
+/* Staggered animation for calendar */
+.calendar-day:nth-child(1)  { animation-delay: 0.02s; }
+.calendar-day:nth-child(2)  { animation-delay: 0.04s; }
+.calendar-day:nth-child(3)  { animation-delay: 0.06s; }
+.calendar-day:nth-child(4)  { animation-delay: 0.08s; }
+.calendar-day:nth-child(5)  { animation-delay: 0.10s; }
+.calendar-day:nth-child(6)  { animation-delay: 0.12s; }
+.calendar-day:nth-child(7)  { animation-delay: 0.14s; }
+
+/* Modal overlay */
+.modal-overlay {
+  background: rgba(21, 128, 61, 0.12);
+  backdrop-filter: blur(4px);
+}
+
+/* Print styles */
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+}
+
+/* Subtle background pattern */
+.bg-pattern {
+  background-image: 
+    radial-gradient(circle at 20% 20%, rgba(134, 239, 172, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(34, 197, 94, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 60% 10%, rgba(187, 247, 208, 0.2) 0%, transparent 40%);
+}
