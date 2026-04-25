@@ -3,11 +3,11 @@ import { useAuth } from '../lib/AuthContext'
 import { useNavigate } from 'react-router-dom'
 
 export default function LoginPage() {
-  const [phone, setPhone] = useState('')
-  const [error, setError] = useState('')
+  const [phone, setPhone]   = useState('')
+  const [error, setError]   = useState('')
   const [loading, setLoading] = useState(false)
   const { login } = useAuth()
-  const navigate = useNavigate()
+  const navigate  = useNavigate()
 
   const handleSubmit = async (e) => {
     e.preventDefault()
@@ -15,153 +15,152 @@ export default function LoginPage() {
     setLoading(true); setError('')
     const result = await login(phone.trim())
     setLoading(false)
-    if (result.success) {
-      // Admin → admin page, Employee → dashboard
-      navigate(result.role === 'admin' ? '/admin' : '/dashboard')
-    } else {
-      setError(result.message)
-    }
+    if (result.success) navigate(result.role === 'admin' ? '/admin' : '/dashboard')
+    else setError(result.message)
   }
 
   return (
-    <div className="min-h-screen flex" style={{background: '#f4f8f4'}}>
-      {/* Left decorative panel */}
-      <div className="hidden lg:flex lg:w-5/12 flex-col justify-between p-12 relative overflow-hidden"
-        style={{background: 'linear-gradient(160deg, #14532d 0%, #15803d 45%, #16a34a 100%)'}}>
-        <div className="absolute inset-0 opacity-5" style={{
-          backgroundImage: `radial-gradient(circle at 2px 2px, white 1px, transparent 0)`,
-          backgroundSize: '32px 32px'
+    <div className="min-h-screen min-h-dvh flex flex-col" style={{background:'#f4f7f4'}}>
+
+      {/* ── HERO HEADER ── */}
+      <div className="hero-gradient relative overflow-hidden flex-shrink-0" style={{minHeight:'52vh'}}>
+        {/* Dot grid */}
+        <div className="absolute inset-0 opacity-[0.06]" style={{
+          backgroundImage:'radial-gradient(circle at 1.5px 1.5px, white 1.5px, transparent 0)',
+          backgroundSize:'28px 28px'
         }}/>
-        <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full opacity-10" style={{background: 'white'}}/>
-        <div className="absolute -bottom-16 -left-16 w-56 h-56 rounded-full opacity-10" style={{background: '#86efac'}}/>
+        {/* Circles */}
+        <div className="absolute -top-20 -left-20 w-64 h-64 rounded-full opacity-10" style={{background:'radial-gradient(circle,#86efac,transparent)'}}/>
+        <div className="absolute -bottom-12 -right-12 w-48 h-48 rounded-full opacity-10" style={{background:'radial-gradient(circle,#4ade80,transparent)'}}/>
+        <div className="absolute top-1/2 left-1/2 w-96 h-96 rounded-full opacity-5" style={{background:'radial-gradient(circle,white,transparent)',transform:'translate(-50%,-50%)'}}/>
 
-        <div className="relative z-10">
-          <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-xl bg-white/20 flex items-center justify-center border border-white/30">
-              <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none">
-                <rect x="3" y="4" width="18" height="18" rx="3" stroke="white" strokeWidth="1.8"/>
-                <path d="M8 4V2M16 4V2" stroke="white" strokeWidth="1.8" strokeLinecap="round"/>
-                <path d="M3 9h18" stroke="white" strokeWidth="1.4" opacity="0.7"/>
-                <path d="M8 14l2.5 2.5 4.5-4.5" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+        <div className="relative z-10 flex flex-col justify-between h-full px-6 pt-16 pb-10 safe-top" style={{minHeight:'52vh'}}>
+          {/* Logo */}
+          <div className="anim-fade-up">
+            <div className="flex items-center gap-3 mb-1">
+              <div className="w-11 h-11 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center backdrop-blur-sm">
+                <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none">
+                  <rect x="3" y="4" width="18" height="18" rx="3" stroke="white" strokeWidth="1.8"/>
+                  <path d="M8 4V2M16 4V2" stroke="white" strokeWidth="1.8" strokeLinecap="round"/>
+                  <path d="M3 9h18" stroke="white" strokeWidth="1.3" opacity="0.6"/>
+                  <path d="M8 14l2.5 2.5 4.5-4.5" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+              <div>
+                <p className="text-white/55 text-[10px] font-bold tracking-[0.2em] uppercase">Attendance System</p>
+                <p className="text-white font-black text-sm leading-tight" style={{fontFamily:'Tajawal,sans-serif'}}>نظام تسجيل الحضور</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Headline */}
+          <div className="anim-fade-up delay-1">
+            <div className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-3 py-1.5 mb-4">
+              <div className="w-1.5 h-1.5 rounded-full bg-emerald-300 anim-pulse"/>
+              <span className="text-white/75 text-xs font-bold">النظام يعمل بشكل طبيعي</span>
+            </div>
+            <h1 className="text-white font-black leading-tight mb-3" style={{fontFamily:'Tajawal,sans-serif',fontSize:'clamp(28px,7vw,40px)'}}>
+              سجّل حضورك<br/>
+              <span className="text-emerald-300">بكل سهولة ويسر</span>
+            </h1>
+            <div className="flex items-center gap-2 text-white/50 text-xs font-medium">
+              <svg className="w-3.5 h-3.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0zM15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
               </svg>
-            </div>
-            <div>
-              <p className="text-white/60 text-xs font-medium tracking-widest uppercase">Attendance</p>
-              <p className="text-white font-bold text-sm">Management System</p>
+              كافيه زونزي · شارع الحمراء · الرياض
             </div>
           </div>
-        </div>
-
-        <div className="relative z-10">
-          <h2 className="text-white text-4xl font-black leading-tight mb-4" style={{fontFamily: 'Tajawal, sans-serif'}}>
-            نظام تسجيل<br/>
-            <span className="text-green-300">الحضور والانصراف</span>
-          </h2>
-          <p className="text-white/70 text-base leading-relaxed">
-            منصة إدارة حضور الموظفين بشكل احترافي وفعّال
-          </p>
-          <div className="mt-8">
-            <div className="flex items-center gap-2 bg-white/10 border border-white/20 rounded-xl px-4 py-2.5 w-fit">
-              <div className="w-2 h-2 rounded-full bg-green-300 animate-pulse"/>
-              <span className="text-white/80 text-xs font-medium">النظام يعمل بشكل طبيعي</span>
-            </div>
-          </div>
-        </div>
-
-        <div className="relative z-10">
-          <p className="text-white/40 text-xs flex items-center gap-2">
-            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
-            </svg>
-            كافيه زونزي · شارع الحمراء · الرياض
-          </p>
         </div>
       </div>
 
-      {/* Right login panel */}
-      <div className="flex-1 flex items-center justify-center p-6 lg:p-16">
-        <div className="w-full max-w-sm animate-slide-up">
+      {/* ── FORM CARD ── pulls up over hero ── */}
+      <div className="flex-1 relative -mt-6 anim-slide-up" style={{zIndex:10}}>
+        <div className="bg-white rounded-t-3xl min-h-full px-6 pt-8 pb-10 safe-bottom" style={{boxShadow:'0 -4px 32px rgba(21,128,61,0.1)'}}>
 
-          {/* Mobile logo */}
-          <div className="lg:hidden flex items-center justify-center gap-3 mb-10">
-            <div className="w-12 h-12 rounded-2xl flex items-center justify-center shadow-lg"
-              style={{background: 'linear-gradient(135deg, #14532d, #16a34a)'}}>
-              <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none">
-                <rect x="3" y="4" width="18" height="18" rx="3" stroke="white" strokeWidth="1.8"/>
-                <path d="M8 4V2M16 4V2" stroke="white" strokeWidth="1.8" strokeLinecap="round"/>
-                <path d="M3 9h18" stroke="white" strokeWidth="1.4"/>
-                <path d="M8 14l2.5 2.5 4.5-4.5" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
+          <div className="max-w-sm mx-auto">
+            {/* Section label */}
+            <div className="flex items-center gap-2 mb-6">
+              <div className="w-1 h-5 rounded-full" style={{background:'linear-gradient(180deg,#15803d,#22c55e)'}}/>
+              <p className="text-xs font-black text-sage-500 tracking-widest uppercase">تسجيل الدخول</p>
             </div>
-            <div>
-              <h1 className="text-lg font-black text-primary-800" style={{fontFamily: 'Tajawal, sans-serif'}}>نظام تسجيل الحضور</h1>
-              <p className="text-xs text-sage-500">كافيه زونزي · الرياض</p>
-            </div>
-          </div>
 
-          <div className="mb-8">
-            <h2 className="text-3xl font-black text-sage-900 mb-2" style={{fontFamily: 'Tajawal, sans-serif'}}>
-              أهلاً بك 👋
-            </h2>
-            <p className="text-sage-500 text-sm leading-relaxed">
-              أدخل رقم جوالك المسجّل في النظام للوصول
-            </p>
-          </div>
+            <h2 className="text-2xl font-black text-sage-900 mb-1" style={{fontFamily:'Tajawal,sans-serif'}}>أهلاً بك 👋</h2>
+            <p className="text-sage-400 text-sm mb-8 leading-relaxed">أدخل رقم جوالك المسجّل في النظام</p>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label className="block text-xs font-bold text-sage-600 mb-2 tracking-wide uppercase">
-                رقم الجوال
-              </label>
-              <input
-                type="tel"
-                value={phone}
-                onChange={e => { setPhone(e.target.value); setError('') }}
-                placeholder="05XXXXXXXX"
-                className="w-full px-5 py-4 rounded-2xl text-center text-xl font-bold tracking-widest outline-none transition-all duration-200 bg-white border-2"
-                style={{
-                  borderColor: error ? '#ef4444' : phone ? '#16a34a' : '#e2e8e2',
-                  boxShadow: phone && !error ? '0 0 0 4px rgba(22,163,74,0.1)' : '0 2px 8px rgba(0,0,0,0.04)',
-                  color: '#1c3a1e', letterSpacing: '0.18em'
-                }}
-                maxLength={15} dir="ltr" autoComplete="tel"
-              />
-              {error && (
-                <div className="flex items-center gap-2 mt-2.5 px-3 py-2.5 bg-red-50 border border-red-100 rounded-xl animate-fade-in">
-                  <svg className="w-4 h-4 text-red-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                  </svg>
-                  <p className="text-red-600 text-xs font-semibold">{error}</p>
+            <form onSubmit={handleSubmit} className="space-y-4">
+              {/* Phone field */}
+              <div>
+                <label className="block text-xs font-black text-sage-600 mb-2.5 tracking-wider uppercase">رقم الجوال</label>
+                <div className="relative">
+                  <input
+                    type="tel"
+                    value={phone}
+                    onChange={e => { setPhone(e.target.value); setError('') }}
+                    placeholder="05XXXXXXXX"
+                    className="w-full px-5 py-4 rounded-2xl text-center font-black text-xl outline-none border-2 transition-all duration-200 bg-sage-50"
+                    style={{
+                      fontSize:'22px',
+                      letterSpacing:'0.2em',
+                      borderColor: error ? '#ef4444' : phone ? '#15803d' : '#e2ebe2',
+                      color:'#1a2e1c',
+                      boxShadow: phone && !error ? '0 0 0 4px rgba(21,128,61,0.08)' : 'none'
+                    }}
+                    maxLength={15} dir="ltr" autoComplete="tel" inputMode="tel"
+                  />
+                  {phone && !error && (
+                    <div className="absolute top-1/2 left-4 -translate-y-1/2 w-5 h-5 rounded-full bg-primary-500 flex items-center justify-center">
+                      <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="white"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7"/></svg>
+                    </div>
+                  )}
                 </div>
-              )}
+                {error && (
+                  <div className="flex items-center gap-2 mt-2.5 px-4 py-3 bg-red-50 border border-red-100 rounded-2xl anim-fade-in">
+                    <svg className="w-4 h-4 text-red-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <p className="text-red-600 text-xs font-bold">{error}</p>
+                  </div>
+                )}
+              </div>
+
+              {/* Submit */}
+              <button type="submit" disabled={loading}
+                className="w-full py-4 rounded-2xl text-white font-black text-base flex items-center justify-center gap-2.5 transition-all duration-200 active:scale-[0.98]"
+                style={{
+                  background: loading ? '#86efac' : 'linear-gradient(135deg,#15803d 0%,#16a34a 50%,#22c55e 100%)',
+                  boxShadow: loading ? 'none' : '0 8px 28px rgba(21,128,61,0.38), 0 2px 8px rgba(21,128,61,0.2)',
+                  fontSize:'16px'
+                }}>
+                {loading ? (
+                  <>
+                    <svg className="animate-spin w-5 h-5" viewBox="0 0 24 24" fill="none">
+                      <circle className="opacity-30" cx="12" cy="12" r="10" stroke="white" strokeWidth="3"/>
+                      <path className="opacity-80" fill="white" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
+                    </svg>
+                    جاري التحقق...
+                  </>
+                ) : (
+                  <>
+                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/>
+                    </svg>
+                    دخول إلى النظام
+                  </>
+                )}
+              </button>
+            </form>
+
+            {/* Info */}
+            <div className="mt-6 flex items-start gap-3 p-4 rounded-2xl border" style={{background:'#f0fdf4',borderColor:'#bbf7d0'}}>
+              <div className="w-7 h-7 rounded-xl bg-primary-100 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <svg className="w-4 h-4 text-primary-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                </svg>
+              </div>
+              <p className="text-primary-700 text-xs leading-relaxed font-semibold">
+                للدخول يجب أن يكون رقم جوالك مسجلاً مسبقاً في النظام من قِبل المدير المسؤول
+              </p>
             </div>
-
-            <button type="submit" disabled={loading}
-              className="w-full py-4 rounded-2xl text-white font-bold text-base transition-all duration-200 flex items-center justify-center gap-2"
-              style={{
-                background: loading ? '#86efac' : 'linear-gradient(135deg, #15803d 0%, #22c55e 100%)',
-                boxShadow: loading ? 'none' : '0 6px 24px rgba(22,163,74,0.38)',
-              }}>
-              {loading ? (
-                <>
-                  <svg className="animate-spin w-5 h-5" viewBox="0 0 24 24" fill="none">
-                    <circle className="opacity-25" cx="12" cy="12" r="10" stroke="white" strokeWidth="4"/>
-                    <path className="opacity-75" fill="white" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
-                  </svg>
-                  جاري التحقق...
-                </>
-              ) : <>دخول <svg className="w-5 h-5 rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></>}
-            </button>
-          </form>
-
-          <div className="mt-6 flex items-start gap-2.5 p-4 bg-primary-50 border border-primary-100 rounded-2xl">
-            <svg className="w-4 h-4 text-primary-500 mt-0.5 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-            </svg>
-            <p className="text-primary-700 text-xs leading-relaxed font-medium">
-              للدخول يجب أن يكون رقم جوالك مسجلاً مسبقاً في النظام
-            </p>
           </div>
         </div>
       </div>

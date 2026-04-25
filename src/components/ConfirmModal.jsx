@@ -6,74 +6,68 @@ export default function ConfirmModal({ date, isAttended, onConfirm, onCancel, lo
   const fullDate = format(date, 'd MMMM yyyy', { locale: ar })
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-4 animate-fade-in"
-      style={{background: 'rgba(15,40,20,0.4)', backdropFilter: 'blur(6px'}}
-      onClick={(e) => e.target === e.currentTarget && onCancel()}
-    >
-      <div className="bg-white w-full max-w-sm rounded-3xl overflow-hidden shadow-2xl animate-scale-in"
-        style={{boxShadow: '0 24px 80px rgba(0,0,0,0.25)'}}>
+    <div className="fixed inset-0 z-50 flex items-end justify-center anim-fade-in safe-bottom"
+      style={{background:'rgba(10,30,15,0.5)', backdropFilter:'blur(6px)'}}
+      onClick={e => e.target === e.currentTarget && onCancel()}>
 
-        {/* Top accent bar */}
-        <div className="h-1.5 w-full" style={{
+      {/* Bottom sheet */}
+      <div className="bg-white w-full max-w-lg rounded-t-3xl overflow-hidden anim-slide-up"
+        style={{boxShadow:'0 -8px 48px rgba(0,0,0,0.2)'}}>
+
+        {/* Drag handle */}
+        <div className="flex justify-center pt-3 pb-1">
+          <div className="w-10 h-1 rounded-full bg-sage-200"/>
+        </div>
+
+        {/* Color strip */}
+        <div className="mx-5 mt-3 rounded-2xl h-1.5" style={{
           background: isAttended
-            ? 'linear-gradient(90deg, #ef4444, #f87171)'
-            : 'linear-gradient(90deg, #15803d, #22c55e)'
+            ? 'linear-gradient(90deg,#ef4444,#f87171)'
+            : 'linear-gradient(90deg,#14532d,#22c55e)'
         }}/>
 
-        <div className="p-7">
-          {/* Date display */}
-          <div className="text-center mb-6">
-            <div className={`inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold mb-4 ${
+        <div className="px-5 pt-5 pb-8">
+          {/* Date */}
+          <div className="text-center mb-5">
+            <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black mb-3 ${
               isAttended ? 'bg-red-50 text-red-600' : 'bg-primary-50 text-primary-700'
             }`}>
               <div className={`w-1.5 h-1.5 rounded-full ${isAttended ? 'bg-red-400' : 'bg-primary-500'}`}/>
               {dayName}
-            </div>
-            <p className="text-3xl font-black text-sage-900" style={{fontFamily: 'Tajawal, sans-serif'}}>
-              {fullDate}
-            </p>
+            </span>
+            <p className="text-3xl font-black text-sage-900" style={{fontFamily:'Tajawal,sans-serif'}}>{fullDate}</p>
           </div>
 
-          {/* Divider */}
-          <div className="h-px bg-sage-100 mb-6"/>
-
-          {/* Question */}
-          <div className={`rounded-2xl p-4 mb-6 text-center ${
-            isAttended ? 'bg-red-50 border border-red-100' : 'bg-primary-50 border border-primary-100'
+          {/* Question box */}
+          <div className={`rounded-2xl p-4 mb-5 border ${
+            isAttended ? 'bg-red-50 border-red-100' : 'bg-primary-50 border-primary-100'
           }`}>
-            <p className={`text-base font-bold leading-relaxed ${isAttended ? 'text-red-700' : 'text-primary-800'}`}>
-              {isAttended
-                ? '⚠️ هل تريد إلغاء تسجيل حضورك في هذا اليوم؟'
-                : '✅ هل حضرت في هذا اليوم؟'}
+            <p className={`text-base font-black text-center leading-relaxed ${
+              isAttended ? 'text-red-700' : 'text-primary-800'
+            }`}>
+              {isAttended ? '⚠️ هل تريد إلغاء تسجيل الحضور في هذا اليوم؟' : '✅ هل حضرت في هذا اليوم؟'}
             </p>
             {isAttended && (
-              <p className="text-xs text-red-500 mt-1.5 font-medium">سيتم حذف تسجيل الحضور لهذا اليوم</p>
+              <p className="text-xs text-red-400 text-center mt-1.5 font-semibold">سيتم حذف تسجيل الحضور نهائياً</p>
             )}
           </div>
 
           {/* Buttons */}
           <div className="flex gap-3">
-            <button
-              onClick={onCancel}
-              disabled={loading}
-              className="flex-1 py-3.5 rounded-2xl font-bold text-sm border-2 border-sage-200 text-sage-600 hover:bg-sage-50 transition-all duration-200 disabled:opacity-50"
-            >
+            <button onClick={onCancel} disabled={loading}
+              className="flex-1 py-4 rounded-2xl font-black text-sm border-2 border-sage-200 text-sage-500 hover:bg-sage-50 transition-all active:scale-95">
               إلغاء
             </button>
-            <button
-              onClick={onConfirm}
-              disabled={loading}
-              className="flex-1 py-3.5 rounded-2xl text-white font-bold text-sm transition-all duration-200 disabled:opacity-70"
+            <button onClick={onConfirm} disabled={loading}
+              className="flex-1 py-4 rounded-2xl text-white font-black text-sm transition-all active:scale-95 disabled:opacity-70"
               style={{
                 background: isAttended
-                  ? 'linear-gradient(135deg, #dc2626, #f87171)'
-                  : 'linear-gradient(135deg, #15803d, #22c55e)',
+                  ? 'linear-gradient(135deg,#dc2626,#ef4444)'
+                  : 'linear-gradient(135deg,#14532d,#22c55e)',
                 boxShadow: isAttended
-                  ? '0 4px 16px rgba(220,38,38,0.35)'
-                  : '0 4px 16px rgba(22,163,74,0.4)'
-              }}
-            >
+                  ? '0 6px 20px rgba(220,38,38,0.35)'
+                  : '0 6px 20px rgba(21,128,61,0.4)'
+              }}>
               {loading ? (
                 <span className="flex items-center justify-center gap-2">
                   <svg className="animate-spin w-4 h-4" viewBox="0 0 24 24" fill="none">
